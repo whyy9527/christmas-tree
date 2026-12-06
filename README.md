@@ -4,9 +4,12 @@
 
 **无需配置环境 · 断网也能玩 · 支持摄像头手势 / 鼠标 / 自动播放 · 附视频同款 AI 提示词**
 
-[![B站](https://img.shields.io/badge/B%E7%AB%99-%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9-FB7299?style=for-the-badge&logo=bilibili&logoColor=white)](https://space.bilibili.com/13347207)
-[![小红书](https://img.shields.io/badge/%E5%B0%8F%E7%BA%A2%E4%B9%A6-%E5%85%B3%E6%B3%A8%E6%88%91-FF2442?style=for-the-badge&logo=xiaohongshu&logoColor=white)](https://www.xiaohongshu.com/user/profile/68888dcf0000000028035b7e)
-[![抖音](https://img.shields.io/badge/%E6%8A%96%E9%9F%B3-%E5%85%B3%E6%B3%A8%E6%88%91-111111?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.douyin.com/user/MS4wLjABAAAAI0E_DsPYAT5ogUKpRcq7vS4xhoP9Gc6wQaHYM_CoM6o?from_tab_name=main)
+<p>
+  <a href="https://www.youtube.com/@%E5%B0%8Fy%E4%B8%8D%E8%AF%B4why"><img src="assets/badges/youtube.svg" width="136" height="38" alt="YouTube"></a>&nbsp;
+  <a href="https://space.bilibili.com/13347207"><img src="assets/badges/bilibili.svg" width="136" height="38" alt="哔哩哔哩"></a>&nbsp;
+  <a href="https://www.xiaohongshu.com/user/profile/68888dcf0000000028035b7e"><img src="assets/badges/xiaohongshu.svg" width="136" height="38" alt="小红书"></a>&nbsp;
+  <a href="https://www.douyin.com/user/MS4wLjABAAAAI0E_DsPYAT5ogUKpRcq7vS4xhoP9Gc6wQaHYM_CoM6o?from_tab_name=main"><img src="assets/badges/douyin.svg" width="136" height="38" alt="抖音"></a>
+</p>
 
 </div>
 
@@ -69,8 +72,11 @@
 
 ## 📺 关注我
 
-我是这个项目的作者，平时会在下面这些平台分享有趣的 AI 应用、创意网页和制作过程。如果你用它拍了视频、换上了自己的照片，或者用提示词做出了新花样，欢迎在评论区交作业 / @ 我！
+我是 **小y不说why**，平时会在下面这些平台分享有趣的 AI 应用、创意网页和制作过程。如果你用它拍了视频、换上了自己的照片，或者用提示词做出了新花样，欢迎在评论区交作业 / @ 我！
 
-- **B 站（哔哩哔哩）**：[点击进入主页](https://space.bilibili.com/13347207)
-- **小红书**：[点击进入主页](https://www.xiaohongshu.com/user/profile/68888dcf0000000028035b7e)
-- **抖音**：[点击进入主页](https://www.douyin.com/user/MS4wLjABAAAAI0E_DsPYAT5ogUKpRcq7vS4xhoP9Gc6wQaHYM_CoM6o?from_tab_name=main)
+<p>
+  <a href="https://www.youtube.com/@%E5%B0%8Fy%E4%B8%8D%E8%AF%B4why"><img src="assets/badges/youtube.svg" width="136" height="38" alt="YouTube"></a>&nbsp;
+  <a href="https://space.bilibili.com/13347207"><img src="assets/badges/bilibili.svg" width="136" height="38" alt="哔哩哔哩"></a>&nbsp;
+  <a href="https://www.xiaohongshu.com/user/profile/68888dcf0000000028035b7e"><img src="assets/badges/xiaohongshu.svg" width="136" height="38" alt="小红书"></a>&nbsp;
+  <a href="https://www.douyin.com/user/MS4wLjABAAAAI0E_DsPYAT5ogUKpRcq7vS4xhoP9Gc6wQaHYM_CoM6o?from_tab_name=main"><img src="assets/badges/douyin.svg" width="136" height="38" alt="抖音"></a>
+</p>

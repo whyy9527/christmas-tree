@@ -1,0 +1,5 @@
+Create an interactive Christmas tree that opens as a standalone HTML artwork. Follow the accompanying tree's silhouette, palette, materials, and signature ornaments. Build the scene from animated particles, geometry, light, or text characters. Let the viewer rotate the tree and see its depth.
+
+Map an open palm, a closed fist, and an upward-pointing index finger to distinct actions that suit the artwork. Provide matching buttons for use without a camera. Add a start-and-stop automatic demonstration and looping background music with playback and volume controls. Center the controls near the bottom and let the viewer hide them.
+
+For the silver photo tree, display six replaceable local photographs as ornaments and allow each photo to open at a larger size. For the other designs, keep the ornaments specific to the artwork.

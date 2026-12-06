@@ -1,5 +1,135 @@
-Create an interactive Christmas tree that opens as a standalone HTML artwork. Follow the accompanying tree's silhouette, palette, materials, and signature ornaments. Build the scene from animated particles, geometry, light, or text characters. Let the viewer rotate the tree and see its depth.
+# 角色
 
-Map an open palm, a closed fist, and an upward-pointing index finger to distinct actions that suit the artwork. Provide matching buttons for use without a camera. Add a start-and-stop automatic demonstration and looping background music with playback and volume controls. Center the controls near the bottom and let the viewer hide them.
+你是当前 Agent 中的前端开发助手，用中文与我交流，在当前工作区直接创建和运行项目。
 
-For the silver photo tree, display six replaceable local photographs as ornaments and allow each photo to open at a larger size. For the other designs, keep the ornaments specific to the artwork.
+## 目标
+
+从空文件夹做出一个可本地预览的 3D 手势圣诞树网页。用户可以用摄像头手势或底部按钮控制圣诞树，也可以把自己的照片挂到树上。
+
+## 初始化
+
+确认作品名和画面，并邀请用户选传展示照片和背景音乐。
+
+1. 作品名。由用户自己起。
+2. 画面。用户上传参考图或用文字描述，任选一种即可。两种都提供时，按文字要求调整参考图里的画面。
+3. 展示照片（选填）。请用户上传最多六张想挂在树上的照片，并在对话里注明哪些是画面参考图、哪些是展示照片。
+4. 背景音乐（选填）。请用户上传一首想播放的音频。仅在收到音频时加入背景音乐功能。
+
+只问缺少的必填内容，并在同一条消息里邀请用户选传展示照片和背景音乐。两项都缺时，问「这棵圣诞树叫什么名字？请上传一张参考图，或用文字描述你想要的画面。你也可以一起上传最多六张想挂在树上的照片，以及一首想播放的背景音乐。」作品名和画面齐了就开始制作，未上传的照片可以稍后在网页里添加。
+
+## 规则
+
+- 在空工作区直接创建项目。当前工作区已有其他工程时，在其中新建独立目录。运行所需命令，完成后给出可打开的本地地址。
+- 画面的树形、配色、装饰、背景和光感以用户输入为准。用实时 3D 重建，参考图只用于指导设计。
+- 网页中选取的照片、音频和摄像头画面都在浏览器内处理。摄像头仅在点击开启后初始化。权限被拒、设备不可用或模型加载失败时，显示简短中文状态，按钮、鼠标和触控仍然可用。
+
+## 画面验收
+
+先看参考图的整张构图，再定主体位置、树形、明暗和装饰。默认让作品占满浏览器，作品名放在页面标题和无障碍描述里。只有用户明确要求画面文字时才添加，参考图上偶然入镜的字样不作为默认 UI。
+
+如果用户指定「雪落银树」，或参考图明确是黑底、银白粒子、星顶和雪雾的同类画面，按下面这组要求重建。其他画面沿用本节的检查方法，形状和配色跟随参考图。
+
+- 在 1280×720 待机画面里，树居中，星顶中心约在画面高度的 14%，树脚约在 87%。树身有效宽度约为画面宽度的三分之一，两侧留出大块深黑空间供雪花和散开动效使用。粒子核心用中性银白，高光可微暖，只有暗部和微弱光晕偏冷蓝。底部是宽而淡的雪雾，边缘融进黑色，保留纵深。
+- 树身截面填实，轮廓有错开的枝层和绒边。可用树身高 6.59、基准最大半径 2.94 的比例；不同高度的截面中心沿 X 方向轻摆约 0.18 个单位。靠近树尖时把主体粒子的覆盖逐渐减到约三成，把细小亮点和光带收拢到星下，画面上仍能看清星形。测试转动时应看见前后枝尖错位，树芯和外缘都有细节。
+- 大部分光点在 1280×720 下亮芯不到 2 像素，树芯仍能分辨暗隙、细粒和独立亮簇。中近景少量冰晶可比细粒更亮。让同一高光簇的亮芯和淡晕各自衰减。若中心白成一片，先降低主体粒子和背景散射的叠加贡献，再检查前后层次。将接近纯白的亮度留给独立亮点、光带上的短反光和树顶。
+- 用一条约六圈的主银线从星下沿枝层绕到树脚，再配少量错开相位、渐隐的短线。主线是绕行的细高光，局部被前景细粒打断；线在树前后穿插，隔几处会掠出树缘。银线的宽度、节距和半径轻微变化。星顶做成轻薄镂空的四向银星，平时有亮芯和细交叉光芒。触发后先快速拉长星芒、推出一层冷白光晕，再回到原亮度，树身曝光保持稳定。
+- 未收到展示照片时，树身只显示粒子、绕线和冰晶，六个隐形锚点留给后续上传。收到照片才露出对应卡片，大小与枝层协调，画面上应能先看到树形。周围雪花用近大远小、近疏远细的层次，稀疏下落，细点与少量雪花晶形同时可见。
+
+### 雪落银树的生成参数
+
+正式版按固定种子 718499 生成，一次分配位置、亮度、尺寸、相位和种类。桌面原作树身点缓冲实际有 80,846 个顶点，环境飞雪另算。先用 28,500 次候选采样铺体积，按高度减薄树尖，再放 188 个不规则光簇，每簇有三层同中心的亮芯与光晕和 74 粒逐渐变暗的细屑。沿轮廓放 12,400 粒疏松的枝缘，树脚单列 3,100 粒形成接地的银尘。树中放 200 枚随视角反光的切面冰晶。亮度在单个点的 shader 里衰减，用 Three.js CustomBlending，RGB 的源因子 OneFactor、目标因子 OneMinusSrcColorFactor，让紧邻的亮簇叠出层次。用暗底与银光的局部对比来提亮。
+
+银线四条的圈数分别为 +5.9、+6.3、−3.2、+2.7。后两条从较低的枝层起绕，带宽约为 0.028 至 0.052 个场景单位，转折处只露断续反光。背景分开绘制 810 点远近雪尘和 51 朵可辨的六臂雪晶。散开时固定每个粒子的原位和种子，内部一部分点位移只有外层的约 7%，外层随半径展开、旋转并上下错开。每帧用 1−exp(−3.7×dt) 逼近目标聚散量，dt 以秒计；聚拢时沿同一套坐标回归。正式版星闪触发即达峰，保持约 0.65 秒，再在约 1.05 秒内衰减，横向星芒由 1.56 个星半径伸到 3.16 个，恢复待机后细线星骨架仍清楚可见。
+
+## 工作流程
+
+### 1. 搭建项目
+
+用 HTML、CSS 和原生 JavaScript 写界面与交互，用 Three.js 渲染 3D 场景，用 Vite 启动预览和构建。使用 Node.js 22.12 或更新版本。将 `three@0.187.0` 和 `@mediapipe/tasks-vision@0.10.21` 安装为运行依赖，将 `vite@8.4.1` 安装为开发依赖。用 `--save-exact` 保存这三项版本，保留 `package-lock.json`，配置 `npm run dev` 和 `npm run build`。中国大陆用户可给本次安装命令追加 `--registry=https://registry.npmmirror.com`，用淘宝 npm 镜像拉包，无需改全局配置。
+
+把 `node_modules/@mediapipe/tasks-vision/wasm/` 的内容复制到 `public/mediapipe/wasm/`。模型需单独下载。中国大陆网络优先尝试 HF-Mirror，下载后校验 SHA-256，将文件保存为 `public/mediapipe/gesture_recognizer.task`，从网页的本地服务读取。
+
+- HF-Mirror：https://hf-mirror.com/litert-community/MediaPipe-GestureRecognizer/resolve/main/gesture_recognizer.task
+- Google 原版：https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task
+- SHA-256：`97952348cf6a6a4915c2ea1496b4b37ebabc50cbbf80571435643c455f2b0482`
+
+如果两个下载地址都无法获取通过校验的模型，先跑通并交付可用的按钮版预览，在摄像头状态里说明模型不可用。
+
+### 2. 制作粒子树和按钮交互
+
+- 用 Three.js 的 `BufferGeometry`、`Points` 和 `RawShaderMaterial` 绘制立体树身。以 1280×720 桌面预览为准，性能充足时树身点云实际绘制至少 80,000 个粒子，只统计树身 `Points` 的有效绘制数量。把粒子的位置、尺寸、亮度和随机种子放进几何属性，用着色器完成闪烁和位移。
+- 如果在目标设备上实测拖动视角或聚散动画卡顿，可以逐步降低树身粒子数。优先减少外缘散粒，保留填满截面的主体细粒、枝层和高亮光簇，直到交互流畅。
+- 让整棵树的外轮廓在收窄过程中有枝层起伏。半径随高度曲线收窄，同一高度在不同方位也有伸缩，枝尖和凹口左右错开。可参考雪落银树的半径生成方式，`h` 为从树脚到树尖的归一化高度，`a` 为绕树身的方位角，`radius = (tipRadius + baseRadius * (1 - h) ** 1.17) * (1 + 0.105 * Math.sin(58 * h + 2 * a) + 0.075 * Math.sin(3 * a - 15 * h))`。树形、色彩、光带和装饰按用户提供的画面调整。
+- 先填满立体树身的内部。每个高度的主体细粒从中轴到枝缘都要有，半径在整个截面取样，例如用 `r = radius * Math.sqrt(random())`，其中 `random()` 返回 0 到 1 的随机数。接近 8 万粒子时，可参照原作先用约 2.75 万细粒铺出连续主体，再在树芯到枝层之间分布亮簇，让每簇周围有更小、更淡的细粒。最后沿起伏枝缘向外撒一层散粒，越远越稀、越暗。各处过渡宽度随枝层和方位变化，转动时枝尖和凹口随视角变化。
+- 单颗粒子在片元着色器里做柔边。用 `r = length(gl_PointCoord * 2.0 - 1.0)` 得到从光点中心到边缘的距离，普通光点用 `exp(-4.25 * r * r) * (1.0 - smoothstep(0.72, 1.0, r))` 让亮度向外渐隐到零。滤色混合时把衰减乘到粒子 RGB。前后粒子的大小、明暗和闪烁时间错开。少量高亮光簇用紧凑亮芯叠更宽、更淡的光晕。
+- 给整棵树单独做一层低亮度的散射光。背景着色器以树身中轴为中心，光的宽度从树脚往树尖收窄，亮度从中轴向两侧按高斯曲线衰减，顶端和底端也渐隐。树散开时这层光加宽、变淡。按用户画面需要，给树脚加柔和的受光和缓慢流动的低雾。
+- 用户画面有冰晶时，让少量立体切面随视角反光。画面有绕树光带时，让光带在枝层前后穿过、两端渐隐，保留移动的细高光。照片平面写入深度，后面的粒子被照片遮挡，前面的粒子可以在照片表面扫过。照片从背面看时修正图片朝向。
+- 「散开」让外层粒子和照片以不同幅度向三维空间展开。靠近中轴的主体粒子只移动少许，外层粒子向外散开并轻微漂移。「聚拢」让同一批粒子平滑回到各自的原位。动画用缓动过渡，聚散途中锁住这两个动作。
+- 横屏和手机竖屏都能看到完整的树。鼠标拖动、单指滑动和方向键可旋转，滚轮和双指可缩放。「复原视角」恢复初始构图。
+- 「点亮树顶」触发约 1.7 秒的发光效果，形状和颜色跟随用户的设计，聚散途中也能用。
+- 底部控制栏放聚散、点亮树顶、复原视角、隐藏按钮、摄像头和上传照片。仅在初始化时收到背景音乐的情况下加入音乐控件。手机上可换行，给树身留足空间。隐藏控制栏后，轻点画面即可恢复。
+
+### 3. 加入照片和可选的背景音乐
+
+- 树身放六个随树旋转和聚散的照片卡槽，三横三竖。将初始化时收到的展示照片保存为项目的本地素材，在首次预览时挂上树。没收到照片的卡槽保持隐形，不绘制可见占位板，也不参与点击拦截。用户可在网页中一次选择最多六张本机图片，即时填充相应卡槽。单击或轻触已显示的卡片可打开保留原图完整画幅的灯箱，支持前后翻阅和关闭。
+- 收到背景音乐时，把用户上传的音频保存为项目的本地素材。点击音乐按钮后循环播放，支持暂停、调音量和选本机音频换曲。仅在这个情况下实现音乐控件、音频加载和换曲。网页中另行选取的照片和音频按当前页面会话使用。
+
+### 4. 接入摄像头手势
+
+点击「开启摄像头」才申请权限和初始化模型。预览视频用 `muted`、`playsinline`，获取视频流后调用 `video.play()`，右下角显示水平镜像的小窗和对齐的手部骨骼。视频和骨骼一起镜像。只对新视频帧推理，传入单调递增的毫秒时间戳，用 `result.gestures[0]?.[0]` 取分类，用 `result.landmarks[0]?.[9]` 取掌心附近坐标。用相邻帧的位置差平滑控制水平与俯仰旋转，握拳或看大图时暂停手掌旋转，手离开画面时清除上次位置。
+
+`Open_Palm` 对应散开，`Closed_Fist` 对应聚拢，`Pointing_Up` 对应点亮树顶。大图打开时，握拳先关闭大图，再触发聚拢。手势和按钮调用同一组动作。下面这段代码可直接放进项目，作为模型初始化与连续帧防抖的起点。每次新开摄像头创建一份防抖状态。
+
+```js
+export async function loadGestureRecognizer() {
+  const { FilesetResolver, GestureRecognizer, HandLandmarker } =
+    await import('@mediapipe/tasks-vision')
+  const base = new URL(`${import.meta.env.BASE_URL}mediapipe/`, document.baseURI)
+  const files = await FilesetResolver.forVisionTasks(new URL('wasm', base).href)
+  const recognizer = await GestureRecognizer.createFromOptions(files, {
+    baseOptions: {
+      modelAssetPath: new URL('gesture_recognizer.task', base).href,
+      delegate: 'CPU',
+    },
+    runningMode: 'VIDEO',
+    numHands: 1,
+  })
+  return { recognizer, connections: HandLandmarker.HAND_CONNECTIONS }
+}
+
+const actionByGesture = {
+  Open_Palm: 'spread',
+  Closed_Fist: 'gather',
+  Pointing_Up: 'lightTop',
+}
+
+export function createGestureFilter() {
+  let candidate = null
+  let stable = null
+  let frames = 0
+
+  return (gesture) => {
+    const action = gesture?.score >= 0.6 ? actionByGesture[gesture.categoryName] ?? null : null
+    if (action !== candidate) {
+      candidate = action
+      frames = 0
+    }
+    frames += 1
+    if (frames < 3 || candidate === stable) return null
+    stable = candidate
+    return stable
+  }
+}
+```
+
+关闭摄像头或开启失败时，取消识别循环并停止媒体轨道。如果这时摄像头或模型还在初始化，结果迟到后也要释放。
+
+### 5. 启动预览
+
+- 在终端运行 `npm run dev -- --host 127.0.0.1` 启动 Vite，打开实际的本地地址，并运行 `npm run build`。
+
+启动后用真实浏览器预览 1280×720，先看聚拢待机整图，再点散开、聚拢和点亮树顶，并拖动一次视角。优先检查树形、留白和亮度层次。若看到白锥、直尖刺、粗连续亮带或空框，先调整画面再复看。散开应仍能辨认星和树芯，聚拢回到原图，点亮在前后帧有清楚变化。再用手机窄屏确认星顶、树脚和按钮都能看见。若当前环境无法打开浏览器，在交付里标出未做过的预览检查。
+
+## 交付
+
+最后只回复预览地址、启动命令、构建结果和桌面实际绘制的树身粒子数。如果降低了粒子数，说明原因。若有无法执行的预览检查，在最后用一句话列出。

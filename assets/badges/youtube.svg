@@ -1,9 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="136" height="38" viewBox="0 0 136 38" role="img" aria-label="YouTube">
-  <title>YouTube</title>
-  <rect x="0.5" y="0.5" width="135" height="37" rx="9" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <g transform="translate(25.5, 9) scale(0.833333)">
-    <rect x="8" y="7" width="9" height="10" fill="#FFFFFF"/>
-    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="38" viewBox="0 0 176 38" role="img" aria-label="YouTube 关注我">
+  <title>YouTube 关注我</title>
+  <defs>
+    <clipPath id="pill">
+      <rect x="0.5" y="0.5" width="175" height="37" rx="9"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#pill)">
+    <rect x="0" y="0" width="118" height="38" fill="#161B22"/>
+    <rect x="118" y="0" width="58" height="38" fill="#D9231B"/>
+    <g transform="translate(18.5, 9) scale(0.833333)">
+      <rect x="8" y="7" width="9" height="10" fill="#FFFFFF"/>
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/>
+    </g>
+    <text x="45.5" y="19.5" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#F0F6FC">YouTube</text>
+    <text x="147" y="19.5" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">关注我</text>
   </g>
-  <text x="53.5" y="19.5" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">YouTube</text>
+  <rect x="0.5" y="0.5" width="175" height="37" rx="9" fill="none" stroke="#30363D" stroke-width="1"/>
 </svg>
